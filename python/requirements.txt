@@ -1,0 +1,5 @@
+openai>=1.30
+python-dotenv>=1.0
+fastapi>=0.110
+uvicorn>=0.29
+mcp>=1.0,<2   # 2.x 把 FastMCP 改名为 MCPServer，这里固定 1.x 用 FastMCP（社区主流写法）

@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: ai-tutor
+
+  # 默认用内嵌 H2（零安装即可跑通，第二/三阶段切换 MySQL）
+  datasource:
+    url: jdbc:h2:mem:tutor;MODE=MySQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  sql:
+    init:
+      mode: always   # 启动时自动执行 schema.sql + data.sql
+
+  # 装了 MySQL 后：先执行 sql/init.sql，再把上面 datasource 换成下面这段
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/tutor?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+  #   username: root
+  #   password: root
+  #   initialization-mode: always
+
+  # 装了 Redis 后：先在 pom.xml 打开 data-redis 依赖，再打开下面配置
+  # data:
+  #   redis:
+  #     host: localhost
+  #     port: 6379
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8081

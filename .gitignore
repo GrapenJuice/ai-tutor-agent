@@ -1,0 +1,15 @@
+# 不要把 .env（含 API Key）提交到 Git
+.env
+__pycache__/
+*.pyc
+.venv/
+
+# Java 构建产物
+target/
+*.class
+*.jar.original
+
+# IDE
+.idea/
+*.iml
+.vscode/
